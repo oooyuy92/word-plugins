@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技论文格式工具</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "Segoe UI", sans-serif; background: #f5f5f5; }
+
+    /* 顶部标题 */
+    .header { padding: 16px 20px 0; }
+    .header h1 { font-size: 16px; color: #333; }
+
+    /* 选项卡 */
+    .tabs {
+      display: flex; border-bottom: 2px solid #e0e0e0;
+      padding: 0 20px; margin-top: 12px;
+    }
+    .tab {
+      padding: 8px 16px; font-size: 13px; color: #666;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      margin-bottom: -2px; background: none; border-top: none;
+      border-left: none; border-right: none;
+    }
+    .tab:hover { color: #333; }
+    .tab.active { color: #0078d4; border-bottom-color: #0078d4; font-weight: 600; }
+
+    /* 选项卡内容 */
+    .tab-content { display: none; padding: 20px; }
+    .tab-content.active { display: block; }
+
+    /* 功能区块 */
+    .feature { margin-bottom: 20px; }
+    .feature-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 12px; }
+
+    .control-group { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .control-group label { font-size: 13px; color: #555; white-space: nowrap; }
+
+    .color-swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+    .swatch {
+      display: inline-block; width: 28px; height: 28px;
+      border-radius: 4px; border: 2px solid transparent; cursor: pointer;
+    }
+    .swatch:hover { opacity: 0.8; }
+    .swatch.selected { border-color: #333; box-shadow: 0 0 0 1px #fff inset; }
+
+    input[type="text"] {
+      width: 80px; height: 32px; border: 1px solid #ccc;
+      border-radius: 4px; padding: 4px 8px; font-family: monospace; font-size: 14px;
+    }
+
+    button {
+      width: 100%; padding: 10px; font-size: 14px; color: #fff;
+      background: #0078d4; border: none; border-radius: 4px; cursor: pointer;
+    }
+    button:hover { background: #106ebe; }
+    button:disabled { background: #999; cursor: not-allowed; }
+
+    .status { margin-top: 12px; font-size: 13px; color: #444; }
+  </style>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div class="header">
+    <h1>科技论文格式工具</h1>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="bracket">【】修改</button>
+  </div>
+
+  <!-- 【】修改 选项卡 -->
+  <div class="tab-content active" id="tab-bracket">
+    <div class="feature">
+      <div class="feature-title">【】颜色</div>
+      <div class="control-group">
+        <label>选择颜色：</label>
+        <div class="color-swatches" id="colorSwatches">
+          <span class="swatch selected" data-color="#FF0000" style="background:#FF0000"></span>
+          <span class="swatch" data-color="#0000FF" style="background:#0000FF"></span>
+          <span class="swatch" data-color="#00AA00" style="background:#00AA00"></span>
+          <span class="swatch" data-color="#FF6600" style="background:#FF6600"></span>
+          <span class="swatch" data-color="#9900CC" style="background:#9900CC"></span>
+          <span class="swatch" data-color="#000000" style="background:#000000"></span>
+        </div>
+      </div>
+      <div class="control-group">
+        <label for="colorHex">自定义：</label>
+        <input type="text" id="colorHex" value="#FF0000" maxlength="7" />
+      </div>
+      <button id="applyColorBtn">应用颜色</button>
+      <div class="status" id="colorStatus"></div>
+    </div>
+  </div>
+</body>
+</html>
